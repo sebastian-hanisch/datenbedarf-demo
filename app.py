@@ -57,8 +57,8 @@ st.markdown(
     r"""
 Zwei Stichproben aus **derselben** Verteilung haben nicht den Abstand null: der **Zwei-Stichproben-Abstand** (englisch two-sample distance), der Wasserstein-Abstand der zwei empirischen Verteilungen, ist eine Zufallsgröße,
 und sein Wert bei gleicher Verteilung heißt **Rauschboden** (englisch noise floor). Die Demo misst im Standardnormal $N(0, I_d)$ mit exakter Zuordnung gleicher Gewichte, wie der Rauschboden mit der Zahl $n$ der Punkte
-sinkt und wie das von der **Dimension** $d$ abhängt (**Fluch der Dimension**, englisch curse of dimensionality), und prüft die Annahme „der Abstand der Stichproben ist der Abstand der Verteilungen“: In einer Dimension gilt
-sie bis auf den Faktor $\sqrt{2}$, in zehn Dimensionen bei $n = 1\,024$ nicht (der Abstand liegt dort noch bei rund 46 % des mittleren Paarabstands, obwohl der wahre Abstand null ist).
+sinkt und wie das von der **Dimension** $d$ abhängt (**Fluch der Dimension**, englisch curse of dimensionality), und prüft die Annahme „der Abstand der Stichproben ist der Abstand der Verteilungen“. Der wahre Abstand ist hier null;
+der gemessene liegt bei $n = 1\,024$ in einer Dimension noch bei rund 5 %, in zehn Dimensionen bei rund 46 % des mittleren Paarabstands.
 
 Weiter unten: **❓ Kernfragen**, die drei **🔬 Experimente** (Steigung gegen Dimension, Rauschboden und Minibatch, Struktur), der Abschnitt **🔀 Geschnittener Wasserstein-Abstand**, **🚧 Wo die Annahmen enden** und die Expander
 **⚠️ Annahmen, Grenzen und bekannte Probleme** und **📐 Mathematische Formulierung**. Gezählt wird in **Wiederholungen** (Zufalls-Seeds): jede Wiederholung zieht zwei neue Stichproben.
@@ -141,7 +141,7 @@ if ref and mess.get("wahrheit") and mess.get("minibatch") and mess.get("struktur
     st_ = mess["struktur"]
     st.info(
         f"In R^10 mit 100 Wiederholungen: Daten auf einer Geraden {E.zahl(st_['gerade_0.0']['steigung_alle_100'], 2)} (wie d = 1), mit Streuung σ = 0,1 auf den Nebenachsen {E.zahl(st_['gerade_0.1']['steigung_alle_100'], 2)}, mit σ = 0,3 {E.zahl(st_['gerade_0.3']['steigung_alle_100'], 2)}, "
-        f"volle Dimension {E.zahl(st_['gerade_1.0']['steigung_alle_100'], 2)}. Zwei Atome haben als Erwartung exakt die Steigung {E.zahl(E.exakte_steigung_atome(), 3)} (n = 32 bis 1 024, in jeder Dimension). Struktur hilft in dem Maß, in dem sie exakt ist (Experiment 3)."
+        f"volle Dimension {E.zahl(st_['gerade_1.0']['steigung_alle_100'], 2)}. Zwei Atome haben als Erwartung exakt die Steigung {E.zahl(E.exakte_steigung_atome(), 3)} (n = 32 bis 1 024, in jeder Dimension). Schon die Streuung σ = 0,1 flacht die Steigung der Geraden deutlich ab, sie bleibt aber steiler als in der vollen Dimension (Experiment 3)."
     )
 else:
     st.warning("Die vorgerechneten Reihen (`tools/messreihen.json`) fehlen; die Experimente laufen trotzdem.")
@@ -254,7 +254,7 @@ st.markdown("---")
 
 # --- Experiment 3 --------------------------------------------------------------------------------------------------------------------------
 
-st.subheader("🔬 Experiment 3: Struktur hilft in dem Maß, in dem sie exakt ist")
+st.subheader("🔬 Experiment 3: Struktur hilft, Streuung daneben nimmt davon")
 st.caption(
     "Zwei-Stichproben-W1 in R^10 für Daten mit Struktur: alle Punkte auf einer Achse (Gerade), dazu Streuung auf den neun anderen Achsen, zwei Atome oder zwei Blöcke bei −3 e₁ und +3 e₁ (Abstand 6). "
     "Grau: volle Dimension (Standardnormal in R^10, Bezugsreihe mit Zufalls-Seed 2026 und 30 Wiederholungen). Absolute Werte, nicht durch den Maßstab geteilt."
@@ -320,7 +320,7 @@ st.markdown(
 | Annahme der Vorgänger | Was hier passiert, wenn sie nicht gilt | Wo es weitergeht |
 |---|---|---|
 | *Die Verteilungen sind exakt gegeben (Raster, geschlossene Formeln); es gibt kein n und keine Dimension d > 1.* | Gegeben sind zwei **Stichproben**: der berechnete Abstand ist eine Zufallsgröße, und bei gleicher Verteilung ist er nicht null (Rauschboden, Experiment 2); wie schnell er mit n sinkt, hängt an der Dimension (Experiment 1) und an der Struktur der Daten (Experiment 3). Die Demo „Abstand zwischen Verteilungen“ zeigt Stichprobenrauschen nur an einem Beispiel (eine Dimension, ein wählbares n) und hebt die Annahme nicht auf. | Erkennen einer Verteilungsänderung mit Schwelle (spätere Demo der Reihe). |
-| *Der Abstand der Stichproben ist der Abstand der Verteilungen.* | Gilt bei d = 1 bis auf den Faktor √2 ≈ 1,41, bei d = 10 und n = 1 024 nicht (46 % des mittleren Paarabstands bei wahrem Abstand null). Für d ≥ 2 steht der Zwei-Stichproben-Abstand stellvertretend für die Wahrheit, das ist eine Voraussetzung, nicht gemessen. | – |
+| *Der Abstand der Stichproben ist der Abstand der Verteilungen.* | Gilt nicht: bei wahrem Abstand null liegt W1 zweier Stichproben mit n = 1 024 bei 5 % (d = 1) und 46 % (d = 10) des mittleren Paarabstands. Bei d = 1 ist er im Grenzwert das √2-Fache des Abstands einer Stichprobe zur Wahrheit. Für d ≥ 2 steht der Zwei-Stichproben-Abstand stellvertretend für die Wahrheit, das ist eine Voraussetzung, nicht gemessen. | – |
 | *Der Minibatch-Wert ist ein Näherungswert für den vollen Abstand.* | Zwischen gleichen Verteilungen ist er derselbe Rauschboden wie bei zwei Stichproben mit n = k (nicht null); zwischen verschiedenen liegt er im Mittel nie unter dem wahren W2². Eine isotrope Gauß-Familie, exakte Zuordnung, nur diese gemessen. | Generative Modelle (spätere Linie der Reihe). |
 """
 )
@@ -344,7 +344,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 - Die Messung liegt im Bereich n = 32 bis 1 024 und ist **vorasymptotisch**: die Steigungen sind keine Raten für n → ∞ (bei d = 10 gemessen −0,11 gegen −0,1 der Schranke). Die Formel $n^{-1/d}$ gilt als Schranke erst ab d ≥ 3.
 - Steigungen sind keine genauen Werte: @@STREUUNG@@
 - „Nötiges n“ ist eine Potenzanpassung; der Stern kennzeichnet Extrapolation. Um den Faktor 4 (n = 2 048 und 4 096) ist sie geprüft, darüber hinaus sind es Rechenbeispiele, keine Messung.
-- Nur Standardnormal: Gleichverteilung im Würfel, Mischungen, schwere Ränder und Verteilungen mit P ≠ Q beim Zwei-Stichproben-Abstand sind nicht gemessen. Bei schweren Rändern gilt nach Fournier und Guillin eine andere Untergrenze.
+- Standardnormal und die Strukturen von Experiment 3 (als Mischungen nur die zwei Blöcke): Gleichverteilung im Würfel, andere Mischungen, schwere Ränder und Verteilungen mit P ≠ Q beim Zwei-Stichproben-Abstand sind nicht gemessen. Bei schweren Rändern gilt nach Fournier und Guillin eine andere Untergrenze.
 - Minibatch: eine isotrope Gauß-Familie; anisotrop, Mischungen, mit Entropie und stetig gegen stetig sind nicht gemessen. Die Aussage „Verzerrung nicht wachsend in k, O(1/k) bei kompaktem Träger“ (Boïté, Delon, Nadjahi 2026, Preprint; nur die Zusammenfassung gelesen, die genaue Form steht im Volltext, der nicht geprüft ist) ist hier nicht geprüft; die Messung ist Gauß, nicht kompakt.
 - Entropische Schätzer (Sinkhorn-Divergenz) mit ε-abhängigen Konstanten sind nicht gemessen. Zu Zwei-Stichproben-Tests mit W1 in hoher Dimension macht die Demo keine Aussage (die Voraussetzungen der Quelle, Klasse der Dichten und Art des Tests, sind hier nicht geprüft).
 - Die Zuordnung rechnet `scipy.optimize.linear_sum_assignment`; bei fehlendem scipy die eigene Ungarische Methode (derselbe Wert, deutlich langsamer; Obergrenze in der README).
@@ -358,7 +358,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 with st.expander("📐 Mathematische Formulierung"):
     st.markdown(
         r"""
-**Lesehilfe.** *Gegeben:* zwei Stichproben $X_1, \dots, X_n$ und $Y_1, \dots, Y_n$ aus derselben Verteilung $P$ auf $\mathbb{R}^d$. *Gesucht:* ihr Wasserstein-Abstand (mit gleichen Gewichten $1/n$) und wie er mit $n$ und $d$ sinkt, obwohl der wahre Abstand null ist.
+**Lesehilfe.** *Gegeben:* zwei Stichproben $X_1, \dots, X_n$ und $Y_1, \dots, Y_n$ aus derselben Verteilung $P$ auf $\mathbb{R}^d$. *Gesucht:* ihr Wasserstein-Abstand (mit gleichen Gewichten $1/n$), wie er mit $n$ sinkt und wie das von $d$ abhängt, obwohl der wahre Abstand null ist.
 
 | Symbol | Bedeutung |
 |---|---|

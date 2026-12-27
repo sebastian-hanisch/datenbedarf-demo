@@ -1,13 +1,12 @@
 # Wie viele Daten braucht ein Abstand? Dimension, Struktur, Minibatch – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-datenbedarf-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-datenbedarf-demo.streamlit.app/)**
 
 Demo der Reihe **optimaler-transport** („Optimaler Transport: Verteilungen ineinander verschieben“) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Sie setzt an einer Annahme an, die die Demo „Abstand zwischen Verteilungen“ stehen lässt: *Die Verteilungen sind exakt gegeben (Raster, geschlossene Formeln); es gibt kein n und keine Dimension d > 1.* Hier sind zwei **Stichproben** gegeben: der berechnete Abstand ist eine Zufallsgröße, und bei gleicher Verteilung ist er nicht null. Die Demo „Abstand zwischen Verteilungen“ zeigt Stichprobenrauschen nur an einem Beispiel (eine Dimension, ein wählbares n) und hebt die Annahme nicht auf; hier steht es im Mittelpunkt. Die Minibatch-Zuordnung in Experiment 2 ist dasselbe Zuordnungsproblem wie in „Vom Zuordnen zum Transportieren“, mit k Punkten.
 
 ## Warum dieses Problem
 
-Wer zwei Datensätze mit einem Wasserstein-Abstand vergleicht, rechnet nicht den Abstand zweier Verteilungen, sondern den zweier **Stichproben**. Stammen beide aus derselben Verteilung, wäre die richtige Antwort null; gemessen wird der **Rauschboden** (englisch noise floor). Wie hoch er bei n Punkten liegt, hängt an der Dimension d: Die Demo misst im Standardnormal, wie schnell der Abstand zweier Stichproben aus derselben Verteilung mit n sinkt (Experiment 1), prüft, ob der Abstand der Stichproben der Abstand der Verteilungen ist, und was die Minibatch-Näherung kostet (Experiment 2), und zeigt, wie weit Struktur der Daten hilft (Experiment 3). Dazu kommt ein Abschnitt zum geschnittenen Wasserstein-Abstand (englisch sliced Wasserstein distance), der Verteilungen ordnet, aber etwas anderes misst. Die Demo stellt **eine** Annahme vor und prüft sie: „der Abstand der Stichproben ist der Abstand der Verteilungen“. Sie gilt bei d = 1 bis auf den Faktor √2 ≈ 1,41, bei d = 10 und n = 1 024 nicht.
+Wer zwei Datensätze mit einem Wasserstein-Abstand vergleicht, rechnet nicht den Abstand zweier Verteilungen, sondern den zweier **Stichproben**. Stammen beide aus derselben Verteilung, wäre die richtige Antwort null; gemessen wird der **Rauschboden** (englisch noise floor). Wie hoch er bei n Punkten liegt, hängt an der Dimension d: Die Demo misst im Standardnormal, wie schnell der Abstand zweier Stichproben aus derselben Verteilung mit n sinkt (Experiment 1), prüft, ob der Abstand der Stichproben der Abstand der Verteilungen ist, und was die Minibatch-Näherung kostet (Experiment 2), und zeigt, wie weit Struktur der Daten hilft (Experiment 3). Dazu kommt ein Abschnitt zum geschnittenen Wasserstein-Abstand (englisch sliced Wasserstein distance), der Verteilungen ordnet, aber etwas anderes misst. Die Demo stellt **eine** Annahme vor und prüft sie: „der Abstand der Stichproben ist der Abstand der Verteilungen“. Sie gilt nicht: der wahre Abstand ist hier null, der gemessene liegt bei n = 1 024 in einer Dimension noch bei rund 5 %, in zehn Dimensionen bei rund 46 % des mittleren Paarabstands.
 
 ## Modell
 
@@ -114,7 +113,7 @@ Das Verhältnis hängt an der Stärke und an ihrer Definition: bei anderen Skale
 ## Ehrliche Grenzen
 
 - **Vorasymptotisch:** n = 32 bis 1 024; die Steigungen sind keine Raten für n → ∞ (bei d = 10 gemessen −0,11 gegen −0,1 der Schranke). Der Halbierungsfaktor ist eine Rechnung aus der gemessenen Steigung.
-- **Nur Standardnormal** (und die Strukturen in R^10, die Gauß-Familien von sliced): Gleichverteilung im Würfel, Mischungen, schwere Ränder und P ≠ Q beim Zwei-Stichproben-Abstand sind nicht gemessen (Fournier und Guillin nennen bei schweren Rändern eine andere Untergrenze).
+- **Standardnormal, die Strukturen in R^10 und die Gauß-Familien von sliced** (als Mischungen nur die zwei Blöcke): Gleichverteilung im Würfel, andere Mischungen, schwere Ränder und P ≠ Q beim Zwei-Stichproben-Abstand sind nicht gemessen (Fournier und Guillin nennen bei schweren Rändern eine andere Untergrenze).
 - **d = 3 und 4** sind in den Reihen enthalten und gemessen; sie stehen in den Tabellen.
 - **Abstand zur Wahrheit** nur bei d = 1 berechnet (für d ≥ 2 nicht berechnet).
 - **Streuung der Steigung:** siehe Tabelle in Experiment 1; ein einzelner Satz von Wiederholungen ist kein genauer Wert.
@@ -186,4 +185,4 @@ Gebaut mit Streamlit, Plotly, NumPy und SciPy (nur `linear_sum_assignment`).
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Optimaler Transport: vom Plan zum Abstand](https://sebastianhanisch.net/konzepte-optimaler-transport.html).

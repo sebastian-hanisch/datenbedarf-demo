@@ -157,7 +157,7 @@ def satz_fazit_struktur() -> str:
     b = [STRUKTUR[f"bloecke_{s}"]["steigung_alle_100"] for s in ("0.1", "0.3", "1.0")]
     return (f"Schon kleine Streuung (σ = 0,1 bis 0,3) senkt die Steigung (alle n, 100 Wiederholungen) bei der Geraden auf {Z(g[0], 2)} bis {Z(g[1], 2)}, bei zwei Blöcken auf {Z(b[0], 2)} bis {Z(b[1], 2)}; "
             f"bei σ = 1 (volle Dimension) liegt sie bei {Z(g[2], 2)} (Gerade) und {Z(b[2], 2)} (zwei Blöcke), bei d = 5 und d = 10 in der Reihe von Experiment 1 bei {Z(REF['5']['steigung_alle'], 2)} und {Z(REF['10']['steigung_alle'], 2)}. "
-            f"Die Gerade erreicht diese Werte ab σ = 0,1 bis 0,3, zwei Blöcke mit σ = 0,1 ({Z(b[0], 2)}) noch nicht. Struktur hilft in dem Maß, in dem sie exakt ist (n = 32 bis 1 024, vorasymptotisch; nur vier Werte von σ gemessen).")
+            f"Die Gerade erreicht diese Werte ab σ = 0,1 bis 0,3, zwei Blöcke mit σ = 0,1 ({Z(b[0], 2)}) noch nicht. Struktur hilft auch, wenn sie nur ungefähr ist: bei σ = 0,1 und 0,3 ist die Steigung bei Gerade und Blöcken steiler als bei σ = 1, aber flacher als bei σ = 0 (n = 32 bis 1 024, vorasymptotisch; nur vier Werte von σ gemessen).")
 
 
 def tabelle_sliced_verhaeltnisse() -> str:
